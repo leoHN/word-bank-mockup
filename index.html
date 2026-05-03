@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Bank — Phase 1 Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #1A1429;
+  --bg-surface: #28223E;
+  --bg-elevated: #342D4D;
+  --bg-overlay: rgba(15, 10, 31, 0.8);
+  --primary: #7B2DBE;
+  --primary-hover: #9447D4;
+  --primary-glow: #B85FBF;
+  --primary-soft: #3D1E5C;
+  --accent-warm: #FF6B47;
+  --accent-amber: #FBBF24;
+  --text-primary: #F0EBF7;
+  --text-secondary: #B5A8C7;
+  --text-tertiary: #7A6F8E;
+  --text-on-primary: #FFFFFF;
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --error: #F87171;
+  --info: #60A5FA;
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-soft: rgba(255,255,255,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: #0A0815;
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page-header {
+  max-width: 1900px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.legend {
+  max-width: 1900px;
+  margin: 0 auto 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.legend-item {
+  background: var(--bg-surface);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.mockup-grid {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1900px;
+  margin: 0 auto;
+}
+
+.mockup-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.mockup-label {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--bg-surface);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.mockup-caption {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  max-width: 393px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============ iPhone frame ============ */
+.iphone {
+  width: 393px;
+  height: 852px;
+  background: var(--bg-primary);
+  border-radius: 54px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.04);
+  border: 10px solid #181818;
+}
+
+.iphone::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 36px;
+  background: #000;
+  border-radius: 24px;
+  z-index: 100;
+}
+
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 32px 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 50;
+}
+
+.status-bar .right {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.status-bar .right svg { color: var(--text-primary); }
+
+.home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  background: var(--text-primary);
+  border-radius: 3px;
+  opacity: 0.5;
+  z-index: 60;
+}
+
+.screen {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 100px; /* space for tab bar */
+}
+
+.screen-scroll::-webkit-scrollbar { display: none; }
+
+/* ============ Tab Bar (shared) ============ */
+.tab-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 88px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 8px 32px;
+  z-index: 40;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.tab-item .icon-wrap {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  position: relative;
+}
+
+.tab-item.active .icon-wrap {
+  background: rgba(184, 95, 191, 0.12);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.tab-item .label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.tab-item.active .label {
+  color: var(--primary-glow);
+  font-weight: 600;
+}
+
+.tab-item svg {
+  color: var(--text-tertiary);
+}
+
+.tab-item.active svg {
+  color: var(--primary-glow);
+}
+
+.tab-item .dot {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-warm);
+  border-radius: 50%;
+  border: 2px solid var(--bg-elevated);
+}
+
+/* ============ Common typography ============ */
+.h1 { font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -0.01em; }
+.h2 { font-size: 22px; font-weight: 600; line-height: 30px; }
+.h3 { font-size: 18px; font-weight: 600; line-height: 26px; }
+.body-large { font-size: 18px; font-weight: 400; line-height: 30px; letter-spacing: 0.01em; }
+.body { font-size: 16px; font-weight: 400; line-height: 24px; }
+.body-emphasis { font-size: 16px; font-weight: 600; line-height: 24px; }
+.caption { font-size: 14px; font-weight: 400; line-height: 20px; }
+.caption-em { font-size: 14px; font-weight: 600; line-height: 20px; }
+.micro { font-size: 12px; font-weight: 400; line-height: 16px; }
+.micro-em { font-size: 12px; font-weight: 600; line-height: 16px; }
+
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+
+/* ============ Pills / Badges ============ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pill-violet {
+  background: var(--primary-soft);
+  color: var(--primary-glow);
+}
+
+.pill-neutral {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.pill-success { background: rgba(74, 222, 128, 0.12); color: var(--success); }
+.pill-warm { background: rgba(255, 107, 71, 0.15); color: var(--accent-warm); }
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: var(--text-on-primary);
+  border: none;
+  border-radius: 999px;
+  padding: 16px 32px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(123, 45, 190, 0.32);
+  transition: transform 0.15s ease-out;
+}
+.cta-pill:hover { transform: scale(1.02); }
+
+.cta-pill-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--primary-glow);
+}
+
+.text-link {
+  color: var(--info);
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ============ SCREEN 1: Library ============ */
+.s1-header {
+  padding: 16px 20px 12px;
+}
+
+.s1-header h1 {
+  margin-bottom: 4px;
+}
+
+.s1-greeting {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.s1-filter-row {
+  padding: 12px 0 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scroll-behavior: smooth;
+  display: flex;
+  gap: 8px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.s1-filter-row::-webkit-scrollbar { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip.active {
+  background: var(--primary-soft);
+  color: var(--text-primary);
+  border-color: rgba(184, 95, 191, 0.3);
+}
+
+.s1-section {
+  padding: 24px 20px 8px;
+}
+
+.s1-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.s1-section-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.s1-section-sub {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* Continue card (recently played) */
+.continue-card {
+  background: linear-gradient(135deg, rgba(123, 45, 190, 0.18), rgba(40, 34, 62, 0.6));
+  border: 1px solid rgba(184, 95, 191, 0.18);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 0 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.continue-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-glow);
+  flex-shrink: 0;
+}
+
+.continue-info { flex: 1; min-width: 0; }
+.continue-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-progress-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-tertiary); }
+.continue-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.continue-progress-fill {
+  height: 100%;
+  width: 42%;
+  background: var(--primary-glow);
+  border-radius: 2px;
+}
+
+/* Category grid */
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.cat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px;
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.15s ease-out;
+}
+
+.cat-card:hover { transform: translateY(-2px); }
+
+.cat-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-icon-business { background: rgba(123, 45, 190, 0.18); color: var(--primary-glow); }
+.cat-icon-travel { background: rgba(96, 165, 250, 0.18); color: var(--info); }
+.cat-icon-daily { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
+.cat-icon-tech { background: rgba(74, 222, 128, 0.18); color: var(--success); }
+
+.cat-name { font-size: 14px; font-weight: 600; }
+.cat-count { font-size: 12px; color: var(--text-tertiary); }
+
+/* Story list cards */
+.story-list { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.story-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.15s ease-out;
+}
+
+.story-card:hover { background: var(--bg-elevated); }
+
+.story-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.story-cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+}
+
+.duration-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.story-title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.story-desc {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.story-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.story-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.tag-pill {
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.level-badges { display: flex; gap: 4px; }
+
+.level-badge {
+  width: 28px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+}
+
+.level-badge.has-audio { background: var(--primary-soft); color: var(--primary-glow); border-color: rgba(184, 95, 191, 0.3); }
+
+/* ============ SCREEN 2: Dictation ============ */
+.s2-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.s2-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  border-radius: 999px;
+  color: var(--text-primary);
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+}
+
+.s2-progress {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.s2-progress strong { color: var(--text-primary); }
+
+.s2-mode-bar {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 8px 12px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+}
+
+.mode-tab {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  position: relative;
+}
+
+.mode-tab.active {
+  background: var(--primary-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.mode-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--primary-glow);
+  border-radius: 2px;
+}
+
+.s2-transcript-area {
+  flex: 1;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+
+.s2-context-label {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.transcript {
+  font-size: 19px;
+  line-height: 32px;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.word { display: inline; padding: 0 1px; border-radius: 3px; transition: background 0.15s; }
+.word.correct { color: var(--success); }
+.word.warning { color: var(--warning); border-bottom: 2px dotted var(--warning); }
+.word.error { color: var(--error); text-decoration: line-through; }
+.word.collected { background: rgba(123, 45, 190, 0.18); position: relative; }
+.word.collected::after { content: '•'; color: var(--primary-glow); margin-left: 2px; }
+.word.chunk { background: rgba(251, 191, 36, 0.13); border-bottom: 2px solid var(--accent-amber); padding: 0 4px; border-radius: 6px; cursor: pointer; }
+
+.error-correction { display: block; margin-top: -2px; font-size: 14px; font-style: italic; color: var(--text-secondary); margin-left: 4px; }
+
+.s2-input-area {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  padding: 12px 20px 16px;
+}
+
+.s2-audio-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.s2-play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--text-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(123, 45, 190, 0.4);
+}
+
+.s2-replay-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.s2-waveform {
+  flex: 1;
+  height: 28px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.s2-waveform .bar {
+  width: 3px;
+  background: var(--text-tertiary);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+.s2-waveform .bar.active { background: var(--primary-glow); opacity: 1; }
+
+.s2-input {
+  background: var(--bg-surface);
+  border: 1px solid var(--primary-glow);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 16px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 48px;
+  flex-wrap: wrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 20px;
+  background: var(--primary-glow);
+  margin-left: 1px;
+  vertical-align: middle;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+/* ============ SCREEN 3: Story Complete ============ */
+.s3 {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.s3-back-row {
+  margin-bottom: 24px;
+}
+
+.s3-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.s3-illustration {
+  width: 144px;
+  height: 144px;
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(123, 45, 190, 0.4), rgba(255, 107, 71, 0.25), rgba(251, 191, 36, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 40px rgba(123, 45, 190, 0.2);
+}
+
+.s3-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: var(--bg-primary);
+  border-radius: 32px;
+  z-index: 0;
+}
+
+.s3-illustration svg {
+  position: relative;
+  z-index: 1;
+  color: var(--primary-glow);
+}
+
+.s3-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.s3-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.s3-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.s3-stat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.s3-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s3-stat-icon.purple { background: rgba(123, 45, 190, 0.18); color: var(--primary-glow); }
+.s3-stat-icon.amber { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
+.s3-stat-icon.green { background: rgba(74, 222, 128, 0.18); color: var(--success); }
+
+.s3-stat-text { flex: 1; text-align: left; }
+.s3-stat-value { font-size: 16px; font-weight: 600; }
+.s3-stat-label { font-size: 13px; color: var(--text-tertiary); margin-top: 2px; }
+
+.s3-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ============ SCREEN 4: Collection ============ */
+.s4-header { padding: 16px 20px 8px; }
+.s4-stats-line { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+
+.s4-search {
+  margin: 16px 20px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.s4-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.s4-search-input::placeholder { color: var(--text-tertiary); }
+
+.s4-tabs {
+  display: flex;
+  gap: 24px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-top: 8px;
+}
+
+.s4-tab {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  padding-bottom: 8px;
+  position: relative;
+  cursor: pointer;
+}
+
+.s4-tab.active {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.s4-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-glow);
+  border-radius: 2px;
+}
+
+.s4-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px 20px 8px;
+}
+
+.s4-stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.s4-stat-card .num { font-size: 22px; font-weight: 600; }
+.s4-stat-card .lbl { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+.s4-stat-card.highlight { background: linear-gradient(135deg, rgba(123, 45, 190, 0.18), rgba(40, 34, 62, 0.6)); border-color: rgba(184, 95, 191, 0.18); }
+.s4-stat-card.highlight .num { color: var(--primary-glow); }
+
+.s4-list {
+  padding: 8px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.s4-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.s4-item:last-child { border-bottom: none; }
+
+.s4-item-text {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.s4-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.s4-source {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.length-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.length-tag.word { background: rgba(96, 165, 250, 0.15); color: var(--info); }
+.length-tag.phrase { background: rgba(74, 222, 128, 0.15); color: var(--success); }
+.length-tag.sentence { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); }
+
+.s4-item-date {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  margin-left: auto;
+}
+
+/* footer */
+.footer-note {
+  max-width: 1900px;
+  margin: 60px auto 0;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+}
+
+.footer-note strong { color: var(--text-secondary); }
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Word Bank — Phase 1 Mockup</h1>
+  <p>4 màn hình mobile critical — capture linh hồn Xanh SM với theme warm dark + violet primary, Be Vietnam Pro, card-based layout, pill CTAs.</p>
+</div>
+
+<div class="legend">
+  <span class="legend-item">🎨 Theme: warm dark + TPBank violet + ELSA accent</span>
+  <span class="legend-item">📐 Be Vietnam Pro typography</span>
+  <span class="legend-item">⏏️ iPhone 14 Pro frame 393×852pt</span>
+  <span class="legend-item">⚙️ Phase 1 — pre-Architecture preview</span>
+</div>
+
+<div class="mockup-grid">
+
+<!-- ========================================================== -->
+<!-- SCREEN 1 — LIBRARY -->
+<!-- ========================================================== -->
+<div class="mockup-item">
+  <div class="mockup-label">1. Library tab — Discover Stories</div>
+  <div class="iphone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="right">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><path d="M1 7.5h2v3H1v-3zm4-2h2v5H5v-5zm4-2.5h2v7.5H9V3zm4-3h2v10.5h-2V0z"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5.5L3 7.5C5.5 5 10.5 5 13 7.5l2-2C11 1 5 1 1 5.5z"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="currentColor"><rect x="1" y="2" width="20" height="7" rx="1.5" stroke="currentColor" stroke-width="1" fill="none"/><rect x="3" y="4" width="16" height="3" rx="0.5"/><rect x="22" y="4" width="1" height="3" rx="0.3"/></svg>
+      </span>
+    </div>
+    <div class="screen">
+      <div class="screen-scroll">
+        <div class="s1-header">
+          <h1 class="h1">Thư viện</h1>
+          <p class="s1-greeting">Bạn muốn học gì hôm nay?</p>
+        </div>
+
+        <div class="s1-filter-row">
+          <span class="chip active">Tất cả</span>
+          <span class="chip">Business</span>
+          <span class="chip">Travel</span>
+          <span class="chip">Daily Life</span>
+          <span class="chip">Tech</span>
+          <span class="chip">Food</span>
+          <span class="chip">Culture</span>
+        </div>
+
+        <!-- Continue learning -->
+        <div class="s1-section" style="padding-bottom: 0">
+          <div class="s1-section-header" style="padding: 0 0 12px;">
+            <span class="s1-section-title">Tiếp tục học</span>
+          </div>
+        </div>
+        <div class="continue-card">
+          <div class="continue-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <div class="continue-info">
+            <div class="continue-title">Coffee Meeting in Hanoi</div>
+            <div class="continue-progress-row">
+              <div class="continue-progress-bar"><div class="continue-progress-fill"></div></div>
+              <span>5/12 câu • B1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="s1-section">
+          <div class="s1-section-header">
+            <span class="s1-section-title">Theo chủ đề</span>
+            <span class="s1-section-sub">Xem tất cả</span>
+          </div>
+        </div>
+        <div class="cat-grid">
+          <div class="cat-card">
+            <div class="cat-icon-circle cat-icon-business">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <div>
+              <div class="cat-name">Business</div>
+              <div class="cat-count">14 stories</div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-icon-circle cat-icon-travel">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            </div>
+            <div>
+              <div class="cat-name">Travel</div>
+              <div class="cat-count">9 stories</div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-icon-circle cat-icon-daily">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </div>
+            <div>
+              <div class="cat-name">Daily Life</div>
+              <div class="cat-count">17 stories</div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-icon-circle cat-icon-tech">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="cat-name">Tech</div>
+              <div class="cat-count">8 stories</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- New stories -->
+        <div class="s1-section">
+          <div class="s1-section-header">
+            <span class="s1-section-title">Mới tuần này</span>
+            <span class="s1-section-sub">Xem tất cả</span>
+          </div>
+        </div>
+        <div class="story-list">
+          <div class="story-card">
+            <div class="story-top-row">
+              <div class="story-cat">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                Business
+              </div>
+              <div class="duration-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                2.8 phút
+              </div>
+            </div>
+            <div class="story-title">Job Interview at a Tech Company</div>
+            <div class="story-desc">An nervous candidate meets a friendly recruiter for her first remote job interview…</div>
+            <div class="story-bottom-row">
+              <div class="story-tags">
+                <span class="tag-pill">interview</span>
+                <span class="tag-pill">remote</span>
+                <span class="tag-pill">small-talk</span>
+              </div>
+              <div class="level-badges">
+                <span class="level-badge">A2</span>
+                <span class="level-badge has-audio">B1</span>
+                <span class="level-badge has-audio">B2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-card">
+            <div class="story-top-row">
+              <div class="story-cat">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                Daily Life
+              </div>
+              <div class="duration-pill">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                2.1 phút
+              </div>
+            </div>
+            <div class="story-title">Sunday Morning at the Market</div>
+            <div class="story-desc">Linh and her grandmother visit the local market. They debate prices and gossip with vendors…</div>
+            <div class="story-bottom-row">
+              <div class="story-tags">
+                <span class="tag-pill">family</span>
+                <span class="tag-pill">market</span>
+              </div>
+              <div class="level-badges">
+                <span class="level-badge has-audio">A1</span>
+                <span class="level-badge has-audio">A2</span>
+                <span class="level-badge has-audio">B1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="tab-bar">
+        <div class="tab-item active">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V3"/><path d="M8 21l4-3 4 3"/></svg>
+          </div>
+          <span class="label">Learn</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span class="dot"></span>
+          </div>
+          <span class="label">Practice</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </div>
+          <span class="label">Collection</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="label">Chat</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span class="label">Profile</span>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <p class="mockup-caption">Card-based discovery, pill CTAs, filter chips horizontal scroll. Greeting tiếng Việt natural, Lucide mono icons (Phase 1), level badges có audio = primary-soft.</p>
+</div>
+
+
+<!-- ========================================================== -->
+<!-- SCREEN 2 — DICTATION -->
+<!-- ========================================================== -->
+<div class="mockup-item">
+  <div class="mockup-label">2. Dictation — focus mode (chunk mode active)</div>
+  <div class="iphone">
+    <div class="status-bar">
+      <span>9:43</span>
+      <span class="right">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><path d="M1 7.5h2v3H1v-3zm4-2h2v5H5v-5zm4-2.5h2v7.5H9V3zm4-3h2v10.5h-2V0z"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5.5L3 7.5C5.5 5 10.5 5 13 7.5l2-2C11 1 5 1 1 5.5z"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="currentColor"><rect x="1" y="2" width="20" height="7" rx="1.5" stroke="currentColor" stroke-width="1" fill="none"/><rect x="3" y="4" width="16" height="3" rx="0.5"/><rect x="22" y="4" width="1" height="3" rx="0.3"/></svg>
+      </span>
+    </div>
+    <div class="screen">
+      <div class="s2-top-bar">
+        <div class="s2-back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </div>
+        <div class="s2-progress"><strong>5</strong>/12 câu</div>
+        <div style="width: 40px"></div>
+      </div>
+
+      <div class="s2-mode-bar">
+        <button class="mode-tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>
+          Chỉ học
+        </button>
+        <button class="mode-tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/><polyline points="7 7 12 2 17 7"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          Chọn từ
+        </button>
+        <button class="mode-tab active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Chọn cụm
+        </button>
+      </div>
+
+      <div class="s2-transcript-area">
+        <div class="s2-context-label">Câu 5 / 12 · Coffee Meeting</div>
+        <div class="transcript">
+          <span class="word correct">I'd</span>
+          <span class="word correct">like</span>
+          <span class="word correct">to</span>
+          <span class="word chunk">make small talk</span>
+          <span class="word correct">with</span>
+          <span class="word warning">you</span>
+          <span class="word collected">briefly</span>
+          <span class="word correct">before</span>
+          <span class="word correct">we</span>
+          <span class="word error">discus</span>
+          <em class="error-correction">discuss</em>
+          <span class="word correct">the</span>
+          <span class="word chunk">main agenda</span><span class="word correct">.</span>
+        </div>
+      </div>
+
+      <div class="s2-input-area">
+        <div class="s2-audio-row">
+          <button class="s2-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <div class="s2-waveform">
+            <div class="bar active" style="height: 40%"></div>
+            <div class="bar active" style="height: 70%"></div>
+            <div class="bar active" style="height: 50%"></div>
+            <div class="bar active" style="height: 90%"></div>
+            <div class="bar active" style="height: 60%"></div>
+            <div class="bar active" style="height: 80%"></div>
+            <div class="bar active" style="height: 45%"></div>
+            <div class="bar" style="height: 65%"></div>
+            <div class="bar" style="height: 55%"></div>
+            <div class="bar" style="height: 75%"></div>
+            <div class="bar" style="height: 40%"></div>
+            <div class="bar" style="height: 85%"></div>
+            <div class="bar" style="height: 50%"></div>
+            <div class="bar" style="height: 70%"></div>
+            <div class="bar" style="height: 35%"></div>
+            <div class="bar" style="height: 60%"></div>
+            <div class="bar" style="height: 80%"></div>
+            <div class="bar" style="height: 45%"></div>
+            <div class="bar" style="height: 90%"></div>
+            <div class="bar" style="height: 55%"></div>
+            <div class="bar" style="height: 65%"></div>
+            <div class="bar" style="height: 75%"></div>
+            <div class="bar" style="height: 50%"></div>
+            <div class="bar" style="height: 70%"></div>
+          </div>
+          <button class="s2-replay-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+        <div class="s2-input">
+          <span style="color: var(--text-primary)">I'd like to make small talk with you</span>
+          <span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <p class="mockup-caption">Tier 3 focus mode — tab bar ẩn để max content space. 3-mode toggle sticky top, transcript với diff feedback (xanh/vàng/đỏ + strikethrough), chunks pre-defined highlighted warm tint, input field bottom với cursor focus.</p>
+</div>
+
+
+<!-- ========================================================== -->
+<!-- SCREEN 3 — STORY COMPLETE -->
+<!-- ========================================================== -->
+<div class="mockup-item">
+  <div class="mockup-label">3. Story Complete — calm satisfaction</div>
+  <div class="iphone">
+    <div class="status-bar">
+      <span>9:58</span>
+      <span class="right">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><path d="M1 7.5h2v3H1v-3zm4-2h2v5H5v-5zm4-2.5h2v7.5H9V3zm4-3h2v10.5h-2V0z"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5.5L3 7.5C5.5 5 10.5 5 13 7.5l2-2C11 1 5 1 1 5.5z"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="currentColor"><rect x="1" y="2" width="20" height="7" rx="1.5" stroke="currentColor" stroke-width="1" fill="none"/><rect x="3" y="4" width="16" height="3" rx="0.5"/><rect x="22" y="4" width="1" height="3" rx="0.3"/></svg>
+      </span>
+    </div>
+    <div class="screen">
+      <div class="s3">
+        <div class="s3-back-row">
+          <div class="s2-back" style="position: relative; left: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+        </div>
+
+        <div class="s3-content">
+          <div class="s3-illustration">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h2 class="s3-title">Đã xong câu chuyện</h2>
+            <p class="s3-subtitle" style="margin-top: 8px;">Coffee Meeting in Hanoi · B1</p>
+          </div>
+
+          <div class="s3-stats">
+            <div class="s3-stat">
+              <div class="s3-stat-icon green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="s3-stat-text">
+                <div class="s3-stat-value">12 / 12 câu</div>
+                <div class="s3-stat-label">Hoàn thành toàn bộ</div>
+              </div>
+            </div>
+            <div class="s3-stat">
+              <div class="s3-stat-icon purple">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              </div>
+              <div class="s3-stat-text">
+                <div class="s3-stat-value">5 chunks mới</div>
+                <div class="s3-stat-label">Đã thêm vào My Collection</div>
+              </div>
+            </div>
+            <div class="s3-stat">
+              <div class="s3-stat-icon amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="s3-stat-text">
+                <div class="s3-stat-value">14 phút</div>
+                <div class="s3-stat-label">Thời gian session</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s3-actions">
+            <button class="cta-pill">Tiếp tục Story khác</button>
+            <button class="cta-pill cta-pill-secondary">Về Library</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <p class="mockup-caption">Calm completion: gradient illustration nhẹ (Phase 1 placeholder), title điềm tĩnh "Đã xong câu chuyện" thay vì "Hoàn thành!" exclamation. KHÔNG confetti, KHÔNG streak +1 — quiet satisfaction principle.</p>
+</div>
+
+
+<!-- ========================================================== -->
+<!-- SCREEN 4 — COLLECTION -->
+<!-- ========================================================== -->
+<div class="mockup-item">
+  <div class="mockup-label">4. Collection tab — personal library feel</div>
+  <div class="iphone">
+    <div class="status-bar">
+      <span>9:45</span>
+      <span class="right">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><path d="M1 7.5h2v3H1v-3zm4-2h2v5H5v-5zm4-2.5h2v7.5H9V3zm4-3h2v10.5h-2V0z"/></svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5.5L3 7.5C5.5 5 10.5 5 13 7.5l2-2C11 1 5 1 1 5.5z"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="currentColor"><rect x="1" y="2" width="20" height="7" rx="1.5" stroke="currentColor" stroke-width="1" fill="none"/><rect x="3" y="4" width="16" height="3" rx="0.5"/><rect x="22" y="4" width="1" height="3" rx="0.3"/></svg>
+      </span>
+    </div>
+    <div class="screen">
+      <div class="screen-scroll">
+        <div class="s4-header">
+          <h1 class="h1">My Collection</h1>
+          <div class="s4-stats-line">234 items · 12 stories đã save</div>
+        </div>
+
+        <div class="s4-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-tertiary)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="s4-search-input" placeholder="Tìm trong Collection..." />
+        </div>
+
+        <div class="s4-stat-grid">
+          <div class="s4-stat-card highlight">
+            <div class="num">12</div>
+            <div class="lbl">Hôm nay</div>
+          </div>
+          <div class="s4-stat-card">
+            <div class="num">47</div>
+            <div class="lbl">Tuần này</div>
+          </div>
+          <div class="s4-stat-card">
+            <div class="num">234</div>
+            <div class="lbl">Tổng</div>
+          </div>
+          <div class="s4-stat-card">
+            <div class="num">8</div>
+            <div class="lbl">Sắp ôn lại</div>
+          </div>
+        </div>
+
+        <div class="s4-tabs">
+          <span class="s4-tab active">Tất cả</span>
+          <span class="s4-tab">Stories</span>
+          <span class="s4-tab">Chunks</span>
+          <span class="s4-tab">By Story</span>
+        </div>
+
+        <div class="s4-list">
+          <div class="s4-item">
+            <div class="s4-item-text">make small talk</div>
+            <div class="s4-item-meta">
+              <span class="length-tag phrase">Phrase</span>
+              <span class="s4-source">từ <em>Coffee Meeting in Hanoi</em></span>
+              <span class="s4-item-date">vừa xong</span>
+            </div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-item-text">main agenda</div>
+            <div class="s4-item-meta">
+              <span class="length-tag phrase">Phrase</span>
+              <span class="s4-source">từ <em>Coffee Meeting in Hanoi</em></span>
+              <span class="s4-item-date">vừa xong</span>
+            </div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-item-text">briefly</div>
+            <div class="s4-item-meta">
+              <span class="length-tag word">Word</span>
+              <span class="s4-source">từ <em>Coffee Meeting in Hanoi</em></span>
+              <span class="s4-item-date">vừa xong</span>
+            </div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-item-text">I'd appreciate it if you could…</div>
+            <div class="s4-item-meta">
+              <span class="length-tag sentence">Sentence</span>
+              <span class="s4-source">từ <em>Job Interview at a Tech…</em></span>
+              <span class="s4-item-date">hôm qua</span>
+            </div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-item-text">to be honest with you</div>
+            <div class="s4-item-meta">
+              <span class="length-tag phrase">Phrase</span>
+              <span class="s4-source">từ <em>Job Interview at a Tech…</em></span>
+              <span class="s4-item-date">hôm qua</span>
+            </div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-item-text">recruiter</div>
+            <div class="s4-item-meta">
+              <span class="length-tag word">Word</span>
+              <span class="s4-source">từ <em>Job Interview at a Tech…</em></span>
+              <span class="s4-item-date">2 ngày trước</span>
+            </div>
+          </div>
+          <div class="s4-item">
+            <div class="s4-item-text">by the way</div>
+            <div class="s4-item-meta">
+              <span class="length-tag phrase">Phrase</span>
+              <span class="s4-source">từ <em>Sunday Morning at the Market</em></span>
+              <span class="s4-item-date">3 ngày trước</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V3"/><path d="M8 21l4-3 4 3"/></svg>
+          </div>
+          <span class="label">Learn</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span class="dot"></span>
+          </div>
+          <span class="label">Practice</span>
+        </div>
+        <div class="tab-item active">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          </div>
+          <span class="label">Collection</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="label">Chat</span>
+        </div>
+        <div class="tab-item">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <span class="label">Profile</span>
+        </div>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <p class="mockup-caption">Hybrid A+B: stat card-style top (Direction A), typography-heavy list rows (Direction B). Mỗi chunk text prominent, source story italic, length tag pill (word / phrase / sentence). "Tổng" + "Hôm nay" thấy được sự lớn dần — ownership feel.</p>
+</div>
+
+</div>
+
+<div class="footer-note">
+  <strong>Lưu ý:</strong> Đây là static HTML mockup pre-Architecture, dùng để validate aesthetic direction trước khi build code thật. Một số chi tiết sẽ adjust khi prototype trong Flutter (animation pulse, scroll behavior, audio waveform real-time, tap interactions). Illustrations Phase 1 dùng placeholder gradient — Tier 2.5 AI-generated illustrations sẽ thay sau. WCAG contrast ratio cần Architect verify chính xác bằng tool. <br><br>
+  <strong>File này:</strong> <code>_bmad-output/planning-artifacts/ux-mockup-phase1.html</code>
+</div>
+
+</body>
+</html>
