@@ -3,39 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Bank — Phase 1 Mockup</title>
+<title>Word Bank — Phase 1 Mockup v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-primary: #1A1429;
-  --bg-surface: #28223E;
-  --bg-elevated: #342D4D;
-  --bg-overlay: rgba(15, 10, 31, 0.8);
-  --primary: #7B2DBE;
-  --primary-hover: #9447D4;
-  --primary-glow: #B85FBF;
-  --primary-soft: #3D1E5C;
-  --accent-warm: #FF6B47;
+  /* TPBank-influenced deep royal purple */
+  --bg-primary: #1F0F35;
+  --bg-surface: #2D1B4E;
+  --bg-elevated: #3D2B5E;
+  --bg-overlay: rgba(14, 6, 30, 0.85);
+  --bg-gradient: linear-gradient(180deg, #2D1B4E 0%, #1F0F35 100%);
+
+  /* Brighter vibrant violet primary */
+  --primary: #9747FF;
+  --primary-hover: #B068FF;
+  --primary-glow: #C18FFF;
+  --primary-soft: #4A2880;
+  --primary-faint: rgba(151, 71, 255, 0.12);
+
+  /* Multi-color accent palette (NEW for category icons) */
+  --accent-blue: #5DADE2;
+  --accent-cyan: #48D1CC;
   --accent-amber: #FBBF24;
-  --text-primary: #F0EBF7;
-  --text-secondary: #B5A8C7;
-  --text-tertiary: #7A6F8E;
+  --accent-coral: #FF7F50;
+  --accent-pink: #FF6B9D;
+  --accent-green: #52D88B;
+  --accent-warm: #FF6B47;
+
+  /* Text — pure white for emphasis (TPBank style) */
+  --text-primary: #FFFFFF;
+  --text-secondary: #C8B8E0;
+  --text-tertiary: #8073A0;
   --text-on-primary: #FFFFFF;
+
+  /* Functional */
   --success: #4ADE80;
   --warning: #FBBF24;
   --error: #F87171;
   --info: #60A5FA;
-  --border-subtle: rgba(255,255,255,0.06);
-  --border-soft: rgba(255,255,255,0.10);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-soft: rgba(255, 255, 255, 0.12);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  background: #0A0815;
+  background: #0A0418;
+  background-image: radial-gradient(ellipse at top, #1F0F35 0%, #0A0418 70%);
   color: var(--text-primary);
   min-height: 100vh;
   padding: 40px 20px 80px;
@@ -45,15 +63,19 @@ body {
 
 .page-header {
   max-width: 1900px;
-  margin: 0 auto 40px;
+  margin: 0 auto 32px;
   text-align: center;
 }
 
 .page-header h1 {
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 8px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #FFFFFF, #C18FFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .page-header p {
@@ -67,10 +89,10 @@ body {
   max-width: 1900px;
   margin: 0 auto 32px;
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-tertiary);
 }
 
@@ -80,6 +102,8 @@ body {
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
 }
+
+.legend-item.tag-new { background: rgba(151, 71, 255, 0.18); color: var(--primary-glow); border-color: rgba(193, 143, 255, 0.3); }
 
 .mockup-grid {
   display: flex;
@@ -104,7 +128,7 @@ body {
   background: var(--bg-surface);
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-soft);
 }
 
 .mockup-caption {
@@ -123,7 +147,7 @@ body {
   border-radius: 54px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.04);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(193, 143, 255, 0.08), 0 0 60px rgba(151, 71, 255, 0.08);
   border: 10px solid #181818;
 }
 
@@ -188,19 +212,21 @@ body {
 .screen-scroll {
   flex: 1;
   overflow-y: auto;
-  padding-bottom: 100px; /* space for tab bar */
+  padding-bottom: 100px;
 }
 
 .screen-scroll::-webkit-scrollbar { display: none; }
 
-/* ============ Tab Bar (shared) ============ */
+/* ============ Tab Bar — TPBank-style filled circle active ============ */
 .tab-bar {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   height: 88px;
-  background: var(--bg-elevated);
+  background: rgba(45, 27, 78, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: flex-start;
@@ -216,21 +242,29 @@ body {
   gap: 4px;
   padding: 4px 0;
   cursor: pointer;
+  position: relative;
 }
 
 .tab-item .icon-wrap {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
   position: relative;
+  transition: all 0.2s ease-out;
 }
 
+/* TPBank signature: filled circle with glow on active */
 .tab-item.active .icon-wrap {
-  background: rgba(184, 95, 191, 0.12);
-  box-shadow: 0 0 0 2px var(--primary-glow);
+  background: linear-gradient(135deg, var(--primary) 0%, #B068FF 100%);
+  box-shadow: 0 0 24px rgba(151, 71, 255, 0.6), 0 4px 16px rgba(151, 71, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+.tab-item.active .icon-wrap svg {
+  color: #FFFFFF;
 }
 
 .tab-item .label {
@@ -241,15 +275,11 @@ body {
 
 .tab-item.active .label {
   color: var(--primary-glow);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tab-item svg {
   color: var(--text-tertiary);
-}
-
-.tab-item.active svg {
-  color: var(--primary-glow);
 }
 
 .tab-item .dot {
@@ -258,14 +288,15 @@ body {
   right: 6px;
   width: 8px;
   height: 8px;
-  background: var(--accent-warm);
+  background: var(--accent-coral);
   border-radius: 50%;
   border: 2px solid var(--bg-elevated);
+  z-index: 5;
 }
 
 /* ============ Common typography ============ */
-.h1 { font-size: 28px; font-weight: 600; line-height: 36px; letter-spacing: -0.01em; }
-.h2 { font-size: 22px; font-weight: 600; line-height: 30px; }
+.h1 { font-size: 30px; font-weight: 700; line-height: 38px; letter-spacing: -0.02em; }
+.h2 { font-size: 22px; font-weight: 700; line-height: 30px; letter-spacing: -0.01em; }
 .h3 { font-size: 18px; font-weight: 600; line-height: 26px; }
 .body-large { font-size: 18px; font-weight: 400; line-height: 30px; letter-spacing: 0.01em; }
 .body { font-size: 16px; font-weight: 400; line-height: 24px; }
@@ -273,88 +304,120 @@ body {
 .caption { font-size: 14px; font-weight: 400; line-height: 20px; }
 .caption-em { font-size: 14px; font-weight: 600; line-height: 20px; }
 .micro { font-size: 12px; font-weight: 400; line-height: 16px; }
-.micro-em { font-size: 12px; font-weight: 600; line-height: 16px; }
 
 .text-secondary { color: var(--text-secondary); }
 .text-tertiary { color: var(--text-tertiary); }
 
-/* ============ Pills / Badges ============ */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.pill-violet {
-  background: var(--primary-soft);
-  color: var(--primary-glow);
-}
-
-.pill-neutral {
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-}
-
-.pill-success { background: rgba(74, 222, 128, 0.12); color: var(--success); }
-.pill-warm { background: rgba(255, 107, 71, 0.15); color: var(--accent-warm); }
-
+/* ============ CTAs ============ */
 .cta-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary) 0%, #B068FF 100%);
   color: var(--text-on-primary);
   border: none;
   border-radius: 999px;
   padding: 16px 32px;
   font-family: inherit;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(123, 45, 190, 0.32);
-  transition: transform 0.15s ease-out;
+  box-shadow: 0 8px 24px rgba(151, 71, 255, 0.4);
+  transition: transform 0.15s ease-out, box-shadow 0.15s;
 }
-.cta-pill:hover { transform: scale(1.02); }
+.cta-pill:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 32px rgba(151, 71, 255, 0.5);
+}
 
 .cta-pill-secondary {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-primary);
-  border: 1px solid var(--primary-glow);
+  border: 1px solid var(--border-soft);
+  box-shadow: none;
 }
 
-.text-link {
-  color: var(--info);
-  font-weight: 500;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
+.cta-pill-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 
 /* ============ SCREEN 1: Library ============ */
 .s1-header {
-  padding: 16px 20px 12px;
+  padding: 8px 20px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
+.s1-header-left { flex: 1; }
+
 .s1-header h1 {
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .s1-greeting {
   color: var(--text-secondary);
-  font-size: 16px;
+  font-size: 14px;
 }
 
+.s1-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  position: relative;
+  cursor: pointer;
+}
+
+.s1-icon-btn .badge-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-coral);
+  border-radius: 50%;
+  border: 2px solid var(--bg-surface);
+}
+
+/* Search pill */
+.search-pill {
+  margin: 16px 20px 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 12px 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-pill svg { color: var(--text-tertiary); flex-shrink: 0; }
+
+.search-pill-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-pill-input::placeholder { color: var(--text-tertiary); }
+
 .s1-filter-row {
-  padding: 12px 0 16px;
+  padding: 8px 0 16px;
   overflow-x: auto;
   white-space: nowrap;
-  scroll-behavior: smooth;
   display: flex;
   gap: 8px;
   padding-left: 20px;
@@ -366,7 +429,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
   background: var(--bg-surface);
   color: var(--text-secondary);
@@ -375,115 +438,187 @@ body {
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+  transition: all 0.15s;
 }
 
 .chip.active {
-  background: var(--primary-soft);
-  color: var(--text-primary);
-  border-color: rgba(184, 95, 191, 0.3);
+  background: linear-gradient(135deg, var(--primary), #B068FF);
+  color: var(--text-on-primary);
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(151, 71, 255, 0.3);
+  font-weight: 700;
 }
 
-.s1-section {
-  padding: 24px 20px 8px;
-}
-
-.s1-section-header {
+/* Section header with leading icon (TPBank pattern) */
+.section-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 16px;
+  padding: 24px 20px 12px;
 }
 
-.s1-section-title {
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-icon.violet { background: var(--primary-faint); color: var(--primary-glow); }
+.section-icon.amber { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
+.section-icon.coral { background: rgba(255, 127, 80, 0.18); color: var(--accent-coral); }
+.section-icon.green { background: rgba(82, 216, 139, 0.15); color: var(--accent-green); }
+
+.section-title {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.s1-section-sub {
+.section-link {
   font-size: 13px;
-  color: var(--text-tertiary);
+  color: var(--primary-glow);
+  font-weight: 500;
+  cursor: pointer;
 }
 
-/* Continue card (recently played) */
+/* Continue card */
 .continue-card {
-  background: linear-gradient(135deg, rgba(123, 45, 190, 0.18), rgba(40, 34, 62, 0.6));
-  border: 1px solid rgba(184, 95, 191, 0.18);
+  background: linear-gradient(135deg, rgba(151, 71, 255, 0.25) 0%, rgba(45, 27, 78, 0.6) 100%);
+  border: 1px solid rgba(193, 143, 255, 0.25);
   border-radius: 20px;
   padding: 16px;
   margin: 0 20px;
   display: flex;
   gap: 14px;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.continue-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(193, 143, 255, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .continue-icon {
   width: 56px;
   height: 56px;
-  border-radius: 14px;
-  background: var(--primary-soft);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), #B068FF);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary-glow);
+  color: white;
   flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(151, 71, 255, 0.35);
 }
 
-.continue-info { flex: 1; min-width: 0; }
-.continue-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.continue-progress-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-tertiary); }
+.continue-info { flex: 1; min-width: 0; position: relative; z-index: 1; }
+.continue-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-progress-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-tertiary); font-weight: 500; }
 .continue-progress-bar {
   flex: 1;
-  height: 4px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 2px;
+  height: 5px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
   overflow: hidden;
 }
 .continue-progress-fill {
   height: 100%;
   width: 42%;
-  background: var(--primary-glow);
-  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary-glow), #FFFFFF);
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(193, 143, 255, 0.6);
 }
 
-/* Category grid */
+/* Multi-color category grid (TPBank-influenced) */
 .cat-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
   padding: 0 20px;
 }
 
-.cat-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  padding: 16px;
-  height: 96px;
+.cat-item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px;
   cursor: pointer;
-  transition: transform 0.15s ease-out;
 }
 
-.cat-card:hover { transform: translateY(-2px); }
-
 .cat-icon-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  transition: transform 0.15s;
 }
 
-.cat-icon-business { background: rgba(123, 45, 190, 0.18); color: var(--primary-glow); }
-.cat-icon-travel { background: rgba(96, 165, 250, 0.18); color: var(--info); }
-.cat-icon-daily { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
-.cat-icon-tech { background: rgba(74, 222, 128, 0.18); color: var(--success); }
+.cat-item:hover .cat-icon-circle { transform: translateY(-3px); }
 
-.cat-name { font-size: 14px; font-weight: 600; }
-.cat-count { font-size: 12px; color: var(--text-tertiary); }
+/* Multi-color icon backgrounds — vibrant per category */
+.cat-icon-business {
+  background: linear-gradient(135deg, #5DADE2, #3B82F6);
+  box-shadow: 0 6px 16px rgba(93, 173, 226, 0.3);
+}
+.cat-icon-travel {
+  background: linear-gradient(135deg, #FF7F50, #FF6B9D);
+  box-shadow: 0 6px 16px rgba(255, 127, 80, 0.3);
+}
+.cat-icon-daily {
+  background: linear-gradient(135deg, #FBBF24, #F59E0B);
+  box-shadow: 0 6px 16px rgba(251, 191, 36, 0.3);
+}
+.cat-icon-tech {
+  background: linear-gradient(135deg, #52D88B, #10B981);
+  box-shadow: 0 6px 16px rgba(82, 216, 139, 0.3);
+}
+.cat-icon-food {
+  background: linear-gradient(135deg, #FF6B9D, #EC4899);
+  box-shadow: 0 6px 16px rgba(255, 107, 157, 0.3);
+}
+.cat-icon-culture {
+  background: linear-gradient(135deg, #C18FFF, #9747FF);
+  box-shadow: 0 6px 16px rgba(151, 71, 255, 0.3);
+}
+.cat-icon-entertainment {
+  background: linear-gradient(135deg, #48D1CC, #06B6D4);
+  box-shadow: 0 6px 16px rgba(72, 209, 204, 0.3);
+}
+.cat-icon-school {
+  background: linear-gradient(135deg, #FBBF24, #FF7F50);
+  box-shadow: 0 6px 16px rgba(251, 191, 36, 0.3);
+}
+
+.cat-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.3;
+}
 
 /* Story list cards */
 .story-list { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -491,27 +626,53 @@ body {
 .story-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 18px;
+  border-radius: 20px;
   padding: 16px;
   cursor: pointer;
-  transition: background 0.15s ease-out;
+  transition: all 0.15s;
+  position: relative;
+  overflow: hidden;
 }
 
-.story-card:hover { background: var(--bg-elevated); }
+.story-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at top right, rgba(151, 71, 255, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.story-card:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(193, 143, 255, 0.2);
+  transform: translateY(-2px);
+}
 
 .story-top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
 }
 
 .story-cat {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-size: 13px;
+  font-weight: 500;
+}
+
+.story-cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
 .duration-pill {
@@ -522,39 +683,46 @@ body {
   border-radius: 999px;
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
 }
 
 .story-title {
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
 }
 
 .story-desc {
   color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
 }
 
 .story-bottom-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .story-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .tag-pill {
-  padding: 3px 8px;
-  background: rgba(255,255,255,0.04);
+  padding: 3px 9px;
+  background: rgba(255,255,255,0.05);
   border-radius: 999px;
   font-size: 11px;
   color: var(--text-tertiary);
@@ -564,20 +732,25 @@ body {
 .level-badges { display: flex; gap: 4px; }
 
 .level-badge {
-  width: 28px;
+  width: 30px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: 7px;
   background: var(--bg-elevated);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid var(--border-subtle);
 }
 
-.level-badge.has-audio { background: var(--primary-soft); color: var(--primary-glow); border-color: rgba(184, 95, 191, 0.3); }
+.level-badge.has-audio {
+  background: linear-gradient(135deg, var(--primary), #B068FF);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(151, 71, 255, 0.4);
+}
 
 /* ============ SCREEN 2: Dictation ============ */
 .s2-top-bar {
@@ -607,67 +780,77 @@ body {
   font-weight: 600;
 }
 
-.s2-progress strong { color: var(--text-primary); }
+.s2-progress strong { color: var(--primary-glow); font-size: 16px; font-weight: 700; }
 
 .s2-mode-bar {
   position: sticky;
   top: 0;
-  background: var(--bg-elevated);
+  background: rgba(45, 27, 78, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 8px 12px;
+  padding: 10px 12px;
   z-index: 10;
   display: flex;
-  gap: 4px;
+  gap: 6px;
 }
 
 .mode-tab {
   flex: 1;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 12px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
   background: transparent;
   border: none;
   font-family: inherit;
-  position: relative;
+  transition: all 0.15s;
 }
 
 .mode-tab.active {
-  background: var(--primary-soft);
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.mode-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 20%;
-  right: 20%;
-  height: 2px;
-  background: var(--primary-glow);
-  border-radius: 2px;
+  background: linear-gradient(135deg, var(--primary), #B068FF);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(151, 71, 255, 0.4);
 }
 
 .s2-transcript-area {
   flex: 1;
-  padding: 20px 24px;
+  padding: 24px;
   overflow-y: auto;
 }
 
 .s2-context-label {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
-  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.s2-context-label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-coral);
+  box-shadow: 0 0 8px var(--accent-coral);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
 .transcript {
@@ -677,48 +860,55 @@ body {
   color: var(--text-primary);
 }
 
-.word { display: inline; padding: 0 1px; border-radius: 3px; transition: background 0.15s; }
+.word { display: inline; padding: 1px 2px; border-radius: 4px; transition: all 0.15s; }
 .word.correct { color: var(--success); }
 .word.warning { color: var(--warning); border-bottom: 2px dotted var(--warning); }
 .word.error { color: var(--error); text-decoration: line-through; }
-.word.collected { background: rgba(123, 45, 190, 0.18); position: relative; }
-.word.collected::after { content: '•'; color: var(--primary-glow); margin-left: 2px; }
-.word.chunk { background: rgba(251, 191, 36, 0.13); border-bottom: 2px solid var(--accent-amber); padding: 0 4px; border-radius: 6px; cursor: pointer; }
+.word.collected { background: rgba(151, 71, 255, 0.25); color: var(--primary-glow); position: relative; padding: 2px 5px; }
+.word.collected::after { content: ''; position: absolute; top: 0; right: -2px; width: 5px; height: 5px; background: var(--primary-glow); border-radius: 50%; box-shadow: 0 0 6px var(--primary-glow); }
+.word.chunk {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(255, 127, 80, 0.18));
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  padding: 1px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
 
-.error-correction { display: block; margin-top: -2px; font-size: 14px; font-style: italic; color: var(--text-secondary); margin-left: 4px; }
+.error-correction { display: block; margin-top: -4px; font-size: 14px; font-style: italic; color: var(--text-secondary); margin-left: 6px; }
 
 .s2-input-area {
-  background: var(--bg-elevated);
+  background: linear-gradient(180deg, rgba(45, 27, 78, 0.5) 0%, var(--bg-elevated) 100%);
   border-top: 1px solid var(--border-subtle);
-  padding: 12px 20px 16px;
+  padding: 14px 20px 18px;
 }
 
 .s2-audio-row {
   display: flex;
   gap: 10px;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .s2-play-btn {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   border-radius: 999px;
-  background: var(--primary);
-  color: var(--text-on-primary);
+  background: linear-gradient(135deg, var(--primary), #B068FF);
+  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
   cursor: pointer;
-  box-shadow: 0 0 16px rgba(123, 45, 190, 0.4);
+  box-shadow: 0 0 24px rgba(151, 71, 255, 0.5), 0 4px 16px rgba(151, 71, 255, 0.3);
 }
 
 .s2-replay-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
-  background: transparent;
+  background: var(--bg-surface);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -729,7 +919,7 @@ body {
 
 .s2-waveform {
   flex: 1;
-  height: 28px;
+  height: 32px;
   display: flex;
   gap: 2px;
   align-items: center;
@@ -739,33 +929,39 @@ body {
   width: 3px;
   background: var(--text-tertiary);
   border-radius: 2px;
-  opacity: 0.5;
+  opacity: 0.4;
 }
-.s2-waveform .bar.active { background: var(--primary-glow); opacity: 1; }
+.s2-waveform .bar.active {
+  background: linear-gradient(180deg, var(--primary-glow), var(--primary));
+  opacity: 1;
+  box-shadow: 0 0 4px rgba(193, 143, 255, 0.6);
+}
 
 .s2-input {
   background: var(--bg-surface);
-  border: 1px solid var(--primary-glow);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border: 2px solid var(--primary-glow);
+  border-radius: 16px;
+  padding: 14px 16px;
   color: var(--text-primary);
   font-family: inherit;
   font-size: 16px;
   display: flex;
   gap: 6px;
   align-items: center;
-  min-height: 48px;
+  min-height: 52px;
   flex-wrap: wrap;
+  box-shadow: 0 0 20px rgba(193, 143, 255, 0.2);
 }
 
 .cursor {
   display: inline-block;
   width: 2px;
-  height: 20px;
+  height: 22px;
   background: var(--primary-glow);
   margin-left: 1px;
   vertical-align: middle;
   animation: blink 1s infinite;
+  box-shadow: 0 0 6px var(--primary-glow);
 }
 
 @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
@@ -776,11 +972,21 @@ body {
   display: flex;
   flex-direction: column;
   height: 100%;
+  position: relative;
 }
 
-.s3-back-row {
-  margin-bottom: 24px;
+.s3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: radial-gradient(ellipse at center top, rgba(151, 71, 255, 0.18) 0%, transparent 70%);
+  pointer-events: none;
 }
+
+.s3-back-row { margin-bottom: 16px; position: relative; z-index: 1; }
 
 .s3-content {
   flex: 1;
@@ -789,27 +995,29 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 28px;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
 }
 
 .s3-illustration {
   width: 144px;
   height: 144px;
   border-radius: 36px;
-  background: linear-gradient(135deg, rgba(123, 45, 190, 0.4), rgba(255, 107, 71, 0.25), rgba(251, 191, 36, 0.18));
+  background: linear-gradient(135deg, #9747FF 0%, #FF7F50 50%, #FBBF24 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  box-shadow: 0 0 40px rgba(123, 45, 190, 0.2);
+  box-shadow: 0 0 60px rgba(151, 71, 255, 0.4), 0 8px 32px rgba(151, 71, 255, 0.3);
 }
 
 .s3-illustration::before {
   content: '';
   position: absolute;
-  inset: 4px;
+  inset: 6px;
   background: var(--bg-primary);
-  border-radius: 32px;
+  border-radius: 30px;
   z-index: 0;
 }
 
@@ -819,24 +1027,39 @@ body {
   color: var(--primary-glow);
 }
 
+.s3-illustration::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  background: radial-gradient(circle, rgba(193, 143, 255, 0.3) 0%, transparent 60%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
 .s3-title {
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .s3-subtitle {
   color: var(--text-secondary);
   font-size: 15px;
-  font-style: italic;
+  margin-top: 8px;
 }
 
 .s3-stats {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 .s3-stat {
@@ -850,88 +1073,48 @@ body {
 }
 
 .s3-stat-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  color: white;
 }
 
-.s3-stat-icon.purple { background: rgba(123, 45, 190, 0.18); color: var(--primary-glow); }
-.s3-stat-icon.amber { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
-.s3-stat-icon.green { background: rgba(74, 222, 128, 0.18); color: var(--success); }
+.s3-stat-icon.violet { background: linear-gradient(135deg, var(--primary), #B068FF); box-shadow: 0 4px 12px rgba(151, 71, 255, 0.4); }
+.s3-stat-icon.coral { background: linear-gradient(135deg, var(--accent-coral), var(--accent-pink)); box-shadow: 0 4px 12px rgba(255, 127, 80, 0.4); }
+.s3-stat-icon.green { background: linear-gradient(135deg, var(--accent-green), #10B981); box-shadow: 0 4px 12px rgba(82, 216, 139, 0.4); }
 
 .s3-stat-text { flex: 1; text-align: left; }
-.s3-stat-value { font-size: 16px; font-weight: 600; }
-.s3-stat-label { font-size: 13px; color: var(--text-tertiary); margin-top: 2px; }
+.s3-stat-value { font-size: 17px; font-weight: 700; }
+.s3-stat-label { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
 
 .s3-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 /* ============ SCREEN 4: Collection ============ */
-.s4-header { padding: 16px 20px 8px; }
-.s4-stats-line { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
-
-.s4-search {
-  margin: 16px 20px 0;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 12px 14px;
+.s4-header {
+  padding: 8px 20px 4px;
   display: flex;
-  gap: 10px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.s4-search-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 15px;
-  outline: none;
-}
+.s4-header-left { flex: 1; }
 
-.s4-search-input::placeholder { color: var(--text-tertiary); }
-
-.s4-tabs {
-  display: flex;
-  gap: 24px;
-  padding: 16px 20px 12px;
-  border-bottom: 1px solid var(--border-subtle);
-  margin-top: 8px;
-}
-
-.s4-tab {
-  font-size: 15px;
+.s4-stats-line {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 2px;
   font-weight: 500;
-  color: var(--text-tertiary);
-  padding-bottom: 8px;
-  position: relative;
-  cursor: pointer;
-}
-
-.s4-tab.active {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.s4-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--primary-glow);
-  border-radius: 2px;
 }
 
 .s4-stat-grid {
@@ -944,33 +1127,87 @@ body {
 .s4-stat-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
 }
 
-.s4-stat-card .num { font-size: 22px; font-weight: 600; }
-.s4-stat-card .lbl { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
-.s4-stat-card.highlight { background: linear-gradient(135deg, rgba(123, 45, 190, 0.18), rgba(40, 34, 62, 0.6)); border-color: rgba(184, 95, 191, 0.18); }
-.s4-stat-card.highlight .num { color: var(--primary-glow); }
+.s4-stat-card .num { font-size: 24px; font-weight: 700; }
+.s4-stat-card .lbl { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; font-weight: 500; }
+
+.s4-stat-card.highlight {
+  background: linear-gradient(135deg, rgba(151, 71, 255, 0.25) 0%, rgba(45, 27, 78, 0.6) 100%);
+  border-color: rgba(193, 143, 255, 0.25);
+  position: relative;
+}
+
+.s4-stat-card.highlight::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(193, 143, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.s4-stat-card.highlight .num {
+  background: linear-gradient(135deg, var(--primary-glow), #FFFFFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.s4-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px 12px;
+  overflow-x: auto;
+}
+.s4-tabs::-webkit-scrollbar { display: none; }
+
+.s4-tab {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 10px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.s4-tab.active {
+  background: linear-gradient(135deg, var(--primary), #B068FF);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(151, 71, 255, 0.3);
+}
 
 .s4-list {
   padding: 8px 20px;
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .s4-item {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 6px;
 }
-
-.s4-item:last-child { border-bottom: none; }
 
 .s4-item-text {
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .s4-item-meta {
@@ -981,28 +1218,29 @@ body {
 }
 
 .s4-source {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
-  font-style: italic;
 }
+.s4-source em { font-style: normal; color: var(--primary-glow); font-weight: 500; }
 
 .length-tag {
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
-.length-tag.word { background: rgba(96, 165, 250, 0.15); color: var(--info); }
-.length-tag.phrase { background: rgba(74, 222, 128, 0.15); color: var(--success); }
-.length-tag.sentence { background: rgba(251, 191, 36, 0.15); color: var(--accent-amber); }
+.length-tag.word { background: rgba(93, 173, 226, 0.18); color: var(--accent-blue); }
+.length-tag.phrase { background: rgba(82, 216, 139, 0.15); color: var(--accent-green); }
+.length-tag.sentence { background: rgba(251, 191, 36, 0.18); color: var(--accent-amber); }
 
 .s4-item-date {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-tertiary);
   margin-left: auto;
+  font-weight: 500;
 }
 
 /* footer */
@@ -1026,15 +1264,17 @@ body {
 <body>
 
 <div class="page-header">
-  <h1>Word Bank — Phase 1 Mockup</h1>
-  <p>4 màn hình mobile critical — capture linh hồn Xanh SM với theme warm dark + violet primary, Be Vietnam Pro, card-based layout, pill CTAs.</p>
+  <h1>Word Bank — Phase 1 Mockup v2</h1>
+  <p>Iteration sau feedback của Hanh: aesthetic TPBank-influenced với deep royal purple, multi-color category icons, filled-circle active tab signature, bolder typography. 70% TPBank linh hồn + 30% sáng tạo Word Bank.</p>
 </div>
 
 <div class="legend">
-  <span class="legend-item">🎨 Theme: warm dark + TPBank violet + ELSA accent</span>
-  <span class="legend-item">📐 Be Vietnam Pro typography</span>
-  <span class="legend-item">⏏️ iPhone 14 Pro frame 393×852pt</span>
-  <span class="legend-item">⚙️ Phase 1 — pre-Architecture preview</span>
+  <span class="legend-item">🎨 Deep royal purple #1F0F35</span>
+  <span class="legend-item">⚡ Vibrant violet #9747FF primary</span>
+  <span class="legend-item tag-new">NEW: Multi-color category icons</span>
+  <span class="legend-item tag-new">NEW: Filled circle active tab + glow</span>
+  <span class="legend-item">📐 Be Vietnam Pro 700 bold</span>
+  <span class="legend-item">⏏️ iPhone 14 Pro 393×852</span>
 </div>
 
 <div class="mockup-grid">
@@ -1043,7 +1283,7 @@ body {
 <!-- SCREEN 1 — LIBRARY -->
 <!-- ========================================================== -->
 <div class="mockup-item">
-  <div class="mockup-label">1. Library tab — Discover Stories</div>
+  <div class="mockup-label">1. Library — Discover Stories</div>
   <div class="iphone">
     <div class="status-bar">
       <span>9:41</span>
@@ -1056,97 +1296,128 @@ body {
     <div class="screen">
       <div class="screen-scroll">
         <div class="s1-header">
-          <h1 class="h1">Thư viện</h1>
-          <p class="s1-greeting">Bạn muốn học gì hôm nay?</p>
+          <div class="s1-header-left">
+            <h1 class="h1">Thư viện</h1>
+            <p class="s1-greeting">Bạn muốn học gì hôm nay?</p>
+          </div>
+          <div class="s1-icon-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="badge-dot"></span>
+          </div>
+        </div>
+
+        <div class="search-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-pill-input" placeholder="Tìm Story, chủ đề, tag..." />
         </div>
 
         <div class="s1-filter-row">
-          <span class="chip active">Tất cả</span>
-          <span class="chip">Business</span>
-          <span class="chip">Travel</span>
-          <span class="chip">Daily Life</span>
-          <span class="chip">Tech</span>
-          <span class="chip">Food</span>
-          <span class="chip">Culture</span>
+          <span class="chip active">✨ Tất cả</span>
+          <span class="chip">A1-A2</span>
+          <span class="chip">B1-B2</span>
+          <span class="chip">C1+</span>
+          <span class="chip">&lt; 3 phút</span>
+          <span class="chip">3-5 phút</span>
         </div>
 
         <!-- Continue learning -->
-        <div class="s1-section" style="padding-bottom: 0">
-          <div class="s1-section-header" style="padding: 0 0 12px;">
-            <span class="s1-section-title">Tiếp tục học</span>
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon violet">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span class="section-title">Tiếp tục học</span>
           </div>
         </div>
         <div class="continue-card">
           <div class="continue-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </div>
           <div class="continue-info">
             <div class="continue-title">Coffee Meeting in Hanoi</div>
             <div class="continue-progress-row">
               <div class="continue-progress-bar"><div class="continue-progress-fill"></div></div>
-              <span>5/12 câu • B1</span>
+              <span>5/12 · B1</span>
             </div>
           </div>
         </div>
 
-        <!-- Categories -->
-        <div class="s1-section">
-          <div class="s1-section-header">
-            <span class="s1-section-title">Theo chủ đề</span>
-            <span class="s1-section-sub">Xem tất cả</span>
+        <!-- Categories — multi-color (TPBank-influenced) -->
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon coral">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <span class="section-title">Theo chủ đề</span>
           </div>
+          <span class="section-link">Xem tất cả</span>
         </div>
         <div class="cat-grid">
-          <div class="cat-card">
+          <div class="cat-item">
             <div class="cat-icon-circle cat-icon-business">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
             </div>
-            <div>
-              <div class="cat-name">Business</div>
-              <div class="cat-count">14 stories</div>
-            </div>
+            <div class="cat-name">Business</div>
           </div>
-          <div class="cat-card">
+          <div class="cat-item">
             <div class="cat-icon-circle cat-icon-travel">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
             </div>
-            <div>
-              <div class="cat-name">Travel</div>
-              <div class="cat-count">9 stories</div>
-            </div>
+            <div class="cat-name">Travel</div>
           </div>
-          <div class="cat-card">
+          <div class="cat-item">
             <div class="cat-icon-circle cat-icon-daily">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
             </div>
-            <div>
-              <div class="cat-name">Daily Life</div>
-              <div class="cat-count">17 stories</div>
-            </div>
+            <div class="cat-name">Daily</div>
           </div>
-          <div class="cat-card">
+          <div class="cat-item">
             <div class="cat-icon-circle cat-icon-tech">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/></svg>
             </div>
-            <div>
-              <div class="cat-name">Tech</div>
-              <div class="cat-count">8 stories</div>
+            <div class="cat-name">Tech</div>
+          </div>
+          <div class="cat-item">
+            <div class="cat-icon-circle cat-icon-food">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
             </div>
+            <div class="cat-name">Food</div>
+          </div>
+          <div class="cat-item">
+            <div class="cat-icon-circle cat-icon-culture">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div class="cat-name">Culture</div>
+          </div>
+          <div class="cat-item">
+            <div class="cat-icon-circle cat-icon-entertainment">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <div class="cat-name">Movie</div>
+          </div>
+          <div class="cat-item">
+            <div class="cat-icon-circle cat-icon-school">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="cat-name">School</div>
           </div>
         </div>
 
         <!-- New stories -->
-        <div class="s1-section">
-          <div class="s1-section-header">
-            <span class="s1-section-title">Mới tuần này</span>
-            <span class="s1-section-sub">Xem tất cả</span>
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-icon amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="section-title">Mới tuần này</span>
           </div>
+          <span class="section-link">Xem tất cả</span>
         </div>
         <div class="story-list">
           <div class="story-card">
             <div class="story-top-row">
               <div class="story-cat">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span class="story-cat-dot" style="background: #5DADE2"></span>
                 Business
               </div>
               <div class="duration-pill">
@@ -1173,7 +1444,7 @@ body {
           <div class="story-card">
             <div class="story-top-row">
               <div class="story-cat">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                <span class="story-cat-dot" style="background: #FBBF24"></span>
                 Daily Life
               </div>
               <div class="duration-pill">
@@ -1198,11 +1469,11 @@ body {
         </div>
       </div>
 
-      <!-- Tab bar -->
+      <!-- Tab bar with TPBank-style filled circle active -->
       <div class="tab-bar">
         <div class="tab-item active">
           <div class="icon-wrap">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V3"/><path d="M8 21l4-3 4 3"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V3"/><path d="M8 21l4-3 4 3"/></svg>
           </div>
           <span class="label">Learn</span>
         </div>
@@ -1235,7 +1506,7 @@ body {
     </div>
     <div class="home-indicator"></div>
   </div>
-  <p class="mockup-caption">Card-based discovery, pill CTAs, filter chips horizontal scroll. Greeting tiếng Việt natural, Lucide mono icons (Phase 1), level badges có audio = primary-soft.</p>
+  <p class="mockup-caption">Search pill prominent. Filter chips active = gradient violet pill. Multi-color category icons (8 categories với 8 màu vibrant). Filled circle active tab — signature TPBank với glow + lift up.</p>
 </div>
 
 
@@ -1243,7 +1514,7 @@ body {
 <!-- SCREEN 2 — DICTATION -->
 <!-- ========================================================== -->
 <div class="mockup-item">
-  <div class="mockup-label">2. Dictation — focus mode (chunk mode active)</div>
+  <div class="mockup-label">2. Dictation — Focus mode + chunk active</div>
   <div class="iphone">
     <div class="status-bar">
       <span>9:43</span>
@@ -1258,27 +1529,27 @@ body {
         <div class="s2-back">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </div>
-        <div class="s2-progress"><strong>5</strong>/12 câu</div>
+        <div class="s2-progress"><strong>5</strong> / 12 câu</div>
         <div style="width: 40px"></div>
       </div>
 
       <div class="s2-mode-bar">
         <button class="mode-tab">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 12h6m12 0h-6"/><circle cx="12" cy="12" r="2"/></svg>
           Chỉ học
         </button>
         <button class="mode-tab">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/><polyline points="7 7 12 2 17 7"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>
           Chọn từ
         </button>
         <button class="mode-tab active">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>
           Chọn cụm
         </button>
       </div>
 
       <div class="s2-transcript-area">
-        <div class="s2-context-label">Câu 5 / 12 · Coffee Meeting</div>
+        <div class="s2-context-label">Đang phát · Câu 5 / 12 · Coffee Meeting</div>
         <div class="transcript">
           <span class="word correct">I'd</span>
           <span class="word correct">like</span>
@@ -1299,7 +1570,7 @@ body {
       <div class="s2-input-area">
         <div class="s2-audio-row">
           <button class="s2-play-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </button>
           <div class="s2-waveform">
             <div class="bar active" style="height: 40%"></div>
@@ -1324,11 +1595,9 @@ body {
             <div class="bar" style="height: 55%"></div>
             <div class="bar" style="height: 65%"></div>
             <div class="bar" style="height: 75%"></div>
-            <div class="bar" style="height: 50%"></div>
-            <div class="bar" style="height: 70%"></div>
           </div>
           <button class="s2-replay-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           </button>
         </div>
         <div class="s2-input">
@@ -1339,7 +1608,7 @@ body {
     </div>
     <div class="home-indicator"></div>
   </div>
-  <p class="mockup-caption">Tier 3 focus mode — tab bar ẩn để max content space. 3-mode toggle sticky top, transcript với diff feedback (xanh/vàng/đỏ + strikethrough), chunks pre-defined highlighted warm tint, input field bottom với cursor focus.</p>
+  <p class="mockup-caption">Tier 3 focus — tab bar ẩn. Mode toggle = pill segments với active = gradient violet glow. Pulse dot label "Đang phát" indicate audio state. Chunks pre-defined gradient amber-coral border. Diff feedback 3-color preserved (NFR a11y).</p>
 </div>
 
 
@@ -1347,7 +1616,7 @@ body {
 <!-- SCREEN 3 — STORY COMPLETE -->
 <!-- ========================================================== -->
 <div class="mockup-item">
-  <div class="mockup-label">3. Story Complete — calm satisfaction</div>
+  <div class="mockup-label">3. Story Complete — Calm + vibrant</div>
   <div class="iphone">
     <div class="status-bar">
       <span>9:58</span>
@@ -1367,17 +1636,17 @@ body {
 
         <div class="s3-content">
           <div class="s3-illustration">
-            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
           <div>
             <h2 class="s3-title">Đã xong câu chuyện</h2>
-            <p class="s3-subtitle" style="margin-top: 8px;">Coffee Meeting in Hanoi · B1</p>
+            <p class="s3-subtitle">Coffee Meeting in Hanoi · B1</p>
           </div>
 
           <div class="s3-stats">
             <div class="s3-stat">
               <div class="s3-stat-icon green">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
               <div class="s3-stat-text">
                 <div class="s3-stat-value">12 / 12 câu</div>
@@ -1385,8 +1654,8 @@ body {
               </div>
             </div>
             <div class="s3-stat">
-              <div class="s3-stat-icon purple">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+              <div class="s3-stat-icon violet">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
               </div>
               <div class="s3-stat-text">
                 <div class="s3-stat-value">5 chunks mới</div>
@@ -1394,8 +1663,8 @@ body {
               </div>
             </div>
             <div class="s3-stat">
-              <div class="s3-stat-icon amber">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div class="s3-stat-icon coral">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <div class="s3-stat-text">
                 <div class="s3-stat-value">14 phút</div>
@@ -1413,7 +1682,7 @@ body {
     </div>
     <div class="home-indicator"></div>
   </div>
-  <p class="mockup-caption">Calm completion: gradient illustration nhẹ (Phase 1 placeholder), title điềm tĩnh "Đã xong câu chuyện" thay vì "Hoàn thành!" exclamation. KHÔNG confetti, KHÔNG streak +1 — quiet satisfaction principle.</p>
+  <p class="mockup-caption">Calm completion với vibrant illustration center (violet → coral → amber gradient + soft glow halo float animation). Stat icons multi-color (green/violet/coral). Title điềm tĩnh. KHÔNG mascot, KHÔNG confetti — preserve emotional contract.</p>
 </div>
 
 
@@ -1421,7 +1690,7 @@ body {
 <!-- SCREEN 4 — COLLECTION -->
 <!-- ========================================================== -->
 <div class="mockup-item">
-  <div class="mockup-label">4. Collection tab — personal library feel</div>
+  <div class="mockup-label">4. Collection — Personal library</div>
   <div class="iphone">
     <div class="status-bar">
       <span>9:45</span>
@@ -1434,13 +1703,18 @@ body {
     <div class="screen">
       <div class="screen-scroll">
         <div class="s4-header">
-          <h1 class="h1">My Collection</h1>
-          <div class="s4-stats-line">234 items · 12 stories đã save</div>
+          <div class="s4-header-left">
+            <h1 class="h1">Collection</h1>
+            <div class="s4-stats-line">234 items · 12 stories</div>
+          </div>
+          <div class="s1-icon-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </div>
         </div>
 
-        <div class="s4-search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-tertiary)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input class="s4-search-input" placeholder="Tìm trong Collection..." />
+        <div class="search-pill">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-pill-input" placeholder="Tìm trong Collection..." />
         </div>
 
         <div class="s4-stat-grid">
@@ -1454,7 +1728,7 @@ body {
           </div>
           <div class="s4-stat-card">
             <div class="num">234</div>
-            <div class="lbl">Tổng</div>
+            <div class="lbl">Tổng cộng</div>
           </div>
           <div class="s4-stat-card">
             <div class="num">8</div>
@@ -1518,14 +1792,6 @@ body {
               <span class="s4-item-date">2 ngày trước</span>
             </div>
           </div>
-          <div class="s4-item">
-            <div class="s4-item-text">by the way</div>
-            <div class="s4-item-meta">
-              <span class="length-tag phrase">Phrase</span>
-              <span class="s4-source">từ <em>Sunday Morning at the Market</em></span>
-              <span class="s4-item-date">3 ngày trước</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1545,7 +1811,7 @@ body {
         </div>
         <div class="tab-item active">
           <div class="icon-wrap">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           </div>
           <span class="label">Collection</span>
         </div>
@@ -1565,14 +1831,14 @@ body {
     </div>
     <div class="home-indicator"></div>
   </div>
-  <p class="mockup-caption">Hybrid A+B: stat card-style top (Direction A), typography-heavy list rows (Direction B). Mỗi chunk text prominent, source story italic, length tag pill (word / phrase / sentence). "Tổng" + "Hôm nay" thấy được sự lớn dần — ownership feel.</p>
+  <p class="mockup-caption">Stat grid 2x2 với "Hôm nay" highlighted gradient + radial glow. Tabs đổi thành pill segments (chip pattern). Length tag color-coded: Word=blue, Phrase=green, Sentence=amber. Source link với <em>tên Story</em> highlight violet.</p>
 </div>
 
 </div>
 
 <div class="footer-note">
-  <strong>Lưu ý:</strong> Đây là static HTML mockup pre-Architecture, dùng để validate aesthetic direction trước khi build code thật. Một số chi tiết sẽ adjust khi prototype trong Flutter (animation pulse, scroll behavior, audio waveform real-time, tap interactions). Illustrations Phase 1 dùng placeholder gradient — Tier 2.5 AI-generated illustrations sẽ thay sau. WCAG contrast ratio cần Architect verify chính xác bằng tool. <br><br>
-  <strong>File này:</strong> <code>_bmad-output/planning-artifacts/ux-mockup-phase1.html</code>
+  <strong>v2 — TPBank-influenced refresh (2026-05-03):</strong> deeper royal purple bg, brighter vibrant violet primary, multi-color category icons (8 màu unique), filled-circle active tab signature với glow + lift, bolder H1 700 weight, search pill prominent, section headers với leading icon. <strong>30% sáng tạo Word Bank giữ:</strong> KHÔNG mascot, KHÔNG promotional banner, Tier 3 focus mode aesthetic, diff feedback 3-color, Be Vietnam Pro typography. <br><br>
+  <strong>File:</strong> <code>_bmad-output/planning-artifacts/ux-mockup-phase1.html</code>
 </div>
 
 </body>
